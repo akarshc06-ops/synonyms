@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post">
+        <input type="text" name="word" placeholder="Enter a word" required><br>
+        <button type="submit">Search</button>
+    </form>   
+    {% if word %}
+    <h3>Word : {{word}}</h3>
+    <h3>Synonyms</h3>
+    <ul>
+        {% for s in synonyms %}
+        <li>{{ s }}</li>
+         {% endfor %}
+    </ul>
+     <h3>Antonyms</h3>
+    <ul>
+        {% for a in antonyms %}
+        <li>{{ a }}</li>
+         {% endfor %}
+    </ul>
+    <h3>Definiton</h3>
+    <ol>
+        {% for d in definiton %}
+        <li>{{ d }}</li>
+        {% endfor %}
+    </ol>
+    {% endif %}
+</body>
+</html>
